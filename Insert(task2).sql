@@ -74,3 +74,26 @@ INSERT INTO CompilationTracks (compilation_id, track_id) VALUES
 (6, 1), (6, 2), (6, 13),  -- Rock Legends
 (2, 7),                   -- Pop Divas + Get Lucky
 (3, 12);                  -- Hip-Hop Classics + Harder Better
+
+-- Добавим тестовые треки для проверки работы исправлений
+INSERT INTO Tracks (title, duration, album_id) VALUES 
+-- Должны попасть в выборку:
+('my own', 200, 1),
+('own my', 200, 1), 
+('my', 200, 1),
+('oh my god', 200, 1),
+('мой собственный', 200, 1),
+('собственный мой', 200, 1),
+('мой', 200, 1),
+('о мой бог', 200, 1),
+
+-- НЕ должны попасть в выборку:
+('myself', 200, 1),
+('by myself', 200, 1),
+('bemy self', 200, 1),
+('myself by', 200, 1),
+('by myself by', 200, 1),
+('beemy', 200, 1),
+('premyne', 200, 1),
+('мойсобственный', 200, 1),
+('собственныймой', 200, 1);

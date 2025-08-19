@@ -24,7 +24,10 @@ WHERE name NOT LIKE '% %';
 -- 5. Название треков, которые содержат слово «мой» или «my»
 SELECT title 
 FROM Tracks 
-WHERE LOWER(title) LIKE '%мой%' OR LOWER(title) LIKE '%my%';
+WHERE 
+    string_to_array(LOWER(title), ' ') && ARRAY['my', 'мой'] OR
+    string_to_array(LOWER(title), ' ') && ARRAY['my'] OR
+    string_to_array(LOWER(title), ' ') && ARRAY['мой'];
 
 
 -- Задание 3
